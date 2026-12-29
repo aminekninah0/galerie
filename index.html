@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie de photos interactive</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 16px; text-align: center; }
+    #image {
+      max-width: 650px;
+      height: 400px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #8e68ff;
+      background-image: url('');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      font-size: 1.6rem;
+      text-shadow: 0 0 6px #000;
+    }
+    .preview { width: 30%; max-width: 200px; margin: 0 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div id="image">Hover over an image below to display here.</div>
+
+  <img class="preview" src="https://picsum.photos/id/10/650/400" alt="Forêt dans la brume"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+  <img class="preview" src="https://picsum.photos/id/29/650/400" alt="Sommet de montagne"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+  <img class="preview" src="https://picsum.photos/id/1015/650/400" alt="Rivière dans une vallée"
+       onmouseover="upDate(this)" onmouseout="unDo()">
+
+  <script>
+    function upDate(previewPic) {
+      console.log("Survol détecté :", previewPic.alt, previewPic.src);
+
+      const image = document.getElementById("image");
+      // Affiche le texte alternatif de la photo survolée
+      image.textContent = previewPic.alt;
+      // Affiche la photo en arrière-plan de la div
+      image.style.backgroundImage = "url('" + previewPic.src + "')";
+    }
+
+    function unDo() {
+      const image = document.getElementById("image");
+      // Restaure l'arrière-plan et le texte d'origine
+      image.style.backgroundImage = "url('')";
+      image.textContent = "Hover over an image below to display here.";
+    }
+  </script>
+</body>
+</html>
